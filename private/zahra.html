@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ZAHRA – Planejamento editável (Linha de Balanço e Gantt)</title>
+<meta name="claude:search" content="Planejamento de obra do ZAHRA editável na tela: tabela de atividades por frente (SS03, SS02, SS01 e 11 zonas do térreo), Linha de Balanço, Gantt, cronograma diário e controle da meta de 40% do reboco por m². Mudou uma data, os gráficos se redesenham. Salva no navegador.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#0d0d0d;--panel:#171717;--ink:#f4f4f2;--mute:#a8a8a4;--line:#333333;--band:#232323;--meta:#ddd3c6;--ok:#dcdcda;--brand:#ddd3c6;--brandink:#0d0d0d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0d0d;--panel:#171717;--ink:#f4f4f2;--mute:#a8a8a4;--line:#333333;--band:#232323;--meta:#ddd3c6;--ok:#dcdcda;--brand:#ddd3c6;--brandink:#0d0d0d}}
+:root[data-theme="dark"]{--bg:#0d0d0d;--panel:#171717;--ink:#f4f4f2;--mute:#a8a8a4;--line:#333333;--band:#232323;--meta:#ddd3c6;--ok:#dcdcda;--brand:#ddd3c6;--brandink:#f1e6d6}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Space Grotesk',system-ui,sans-serif;font-size:15px;border-top:6px solid;border-image:linear-gradient(90deg,#ddd3c6 0 12%,#ffffff 12% 30%,#dcdcda 30% 45%,#ddd3c6 45% 62%,#ffffff 62% 80%,#dcdcda 80% 100%) 1}
+header{padding:44px 24px 20px;margin:0 24px;max-width:760px;border-bottom:1px solid var(--line)}
+h1{margin:8px 0 12px;font-family:'Archivo Black','Space Grotesk',sans-serif;font-weight:400;font-size:clamp(46px,9vw,80px);letter-spacing:.01em;line-height:1;color:#ffffff;text-shadow:3px 3px 0 var(--brand)}
+header p{margin:0;color:var(--mute);max-width:62ch;font-size:15px}.eye{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.2em;color:var(--mute)}.eye:before{content:"";width:30px;border-top:2px solid var(--brand)}footer{margin:0 24px;padding:18px 0 28px;font-size:11px;letter-spacing:.22em;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line)}
+nav{display:flex;gap:8px;padding:22px 0 0;margin:0 24px;flex-wrap:wrap}
+nav button{font:inherit;font-weight:500;padding:8px 16px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;border-radius:0}
+nav button[aria-selected=true]{background:var(--brand);border-color:var(--brand);color:#000}
+main{margin:0 24px 32px;padding:20px 0}
+button,input,select,textarea{font:inherit;color:var(--ink)}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:0;padding:4px 6px;max-width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.bt{padding:9px 16px;border:0;background:var(--band);border-radius:0;cursor:pointer;font-weight:500}.bt:hover{background:var(--line)}#add{background:var(--brand);color:#000}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 10px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:8px;margin-right:5px;border-radius:1px}
+.chart{display:flex;border:1px solid var(--line);background:var(--panel);box-shadow:5px 5px 0 #2a2a2a}
+.lab{flex:none;border-right:1px solid var(--line)}
+.scr{overflow-x:auto;flex:1}
+text{fill:var(--ink);font-family:inherit}
+.m{fill:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0;max-width:90ch}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{position:sticky;top:0;background:var(--band);z-index:1}
+.tw{max-height:70vh;overflow:auto;border:1px solid var(--line);background:var(--panel);box-shadow:5px 5px 0 #2a2a2a}
+tr.wk td{background:var(--band);font-weight:600}
+td.fim{white-space:nowrap}
+.pb{height:16px;background:var(--band);border:1px solid var(--line);position:relative;margin:6px 0;max-width:560px}
+.pb b{position:absolute;left:0;top:0;bottom:0}
+.pb u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--meta)}
+.big{font-size:18px;font-weight:700;margin:4px 0}
+.cf{max-width:560px}.cf label{display:block;margin:10px 0;color:var(--mute);font-size:13px}.cf input:not([type=color]),.cf textarea{display:block;width:100%;margin-top:4px;color:var(--ink)}.cf h3{margin:24px 0 4px}.sv{display:flex;gap:8px;margin:6px 0}.sv input:not([type=color]){flex:1}input[type=color]{padding:0;width:44px;height:30px;cursor:pointer}
+.dc{border:1px solid var(--line);background:var(--panel);box-shadow:5px 5px 0 #2a2a2a;padding:14px;margin:0 0 18px;max-width:640px}.dc textarea{display:block;width:100%;margin:8px 0}.dc .sv{margin:4px 0}
+body.ed [data-k],body.ed #eh,body.ed #h1,body.ed #hp,body.ed #f1,body.ed #f2{outline:1px dashed var(--brand);outline-offset:2px;cursor:text}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+<div class="eye" id="eh">PLANEJAMENTO DE OBRA</div><h1 id="h1">ZAHRA</h1>
+<p id="hp"><b>Planejamento de obra · Vectra.</b> Mude qualquer campo da tabela e saia dele (clique fora ou aperte Tab): a Linha de Balanço, o Gantt e o cronograma diário se redesenham sozinhos. Tudo fica salvo neste navegador.</p>
+</header>
+<nav role="tablist" id="tabs"></nav>
+<main>
+<section id="p0">
+ <div class="bar">
+  <label>Mostrar frente: <select id="flt"><option value="all">Todas</option><option value="SS03">SS03</option><option value="SS02">SS02</option><option value="SS01">SS01</option><option value="T">Térreo (zonas)</option></select></label>
+  <button class="bt" id="add">+ Nova atividade</button>
+  <button class="bt" id="rst">Voltar ao plano original</button>
+ </div>
+ <div class="tw"><div id="tb"></div></div>
+ <p class="note">Início: escolha a data (se cair em fim de semana ou feriado, vale o próximo dia útil). Dias úteis: duração da atividade. Fim: calculado. % feito: preencha o que já foi executado. Para tirar uma atividade, clique no ×. Feriados fora da conta: Carnaval (08 e 09/02), Sexta-feira Santa (26/03) e Tiradentes (21/04).</p>
+ <details class="note"><summary>Backup (copiar e colar)</summary>
+  <p>Para guardar o plano ou levar para outro computador, copie o texto abaixo. Para recuperar, cole um texto de backup aqui e clique em Carregar.</p>
+  <textarea id="bk" rows="4" style="width:100%"></textarea><br><button class="bt" id="ld">Carregar este texto</button>
+ </details>
+</section>
+<section id="p1" hidden></section>
+<section id="p2" hidden></section>
+<section id="p3" hidden></section>
+<section id="p4" hidden></section>
+<section id="p5" hidden></section>
+<section id="p6" hidden class="cf"></section>
+</main>
+<footer><span id="f1">VECTRA · ZAHRA · PLANEJAMENTO DE OBRA</span><span id="f2">05/01 A 30/04/2027</span></footer>
+<script>
+var KEY="zahra-plano-v2";
+var HOL={"2027-02-08":1,"2027-02-09":1,"2027-03-26":1,"2027-04-21":1};
+function iso(x){return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")}
+var D=[],d=new Date(2027,0,5);
+while(iso(d)<="2027-08-31"){var w=d.getDay();if(w>0&&w<6&&!HOL[iso(d)])D.push(new Date(d));d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)}
+function idxOf(s){for(var i=0;i<D.length;i++)if(iso(D[i])>=s)return i;return D.length-1}
+function fd(i){i=Math.min(Math.max(i,0),D.length-1);var x=D[i];return String(x.getDate()).padStart(2,"0")+"/"+String(x.getMonth()+1).padStart(2,"0")}
+var END=idxOf("2027-04-30");
+var WD=["dom","seg","ter","qua","qui","sex","sáb"],MN=["","jan","fev","mar","abr","mai","jun","jul","ago"];
+var S={alv:["Alvenaria","#e6a950"],ins:["Instalações embutidas","#6bb8e8"],cim:["Piso cimentado","#9fa8b3"],con:["Contramarcos","#cf8fb5"],reb:["Reboco","#e8743b"],sec:["Instalações secundárias","#4fbf9f"],for:["Forro de gesso","#e0d16b"]};
+var SK=Object.keys(S),S0=JSON.parse(JSON.stringify(S));
+var ZL=[["ZN06",5.6],["ZN03",4.5],["ZN10-B",4.5],["ZN07",6.0],["ZN10-A",6.5],["ZN05",5.7],["ZN01",11.8],["ZN04",5.0],["ZN08",16.2],["ZN09",17.8],["ZN02",16.2]];
+var U=["SS03","SS02","SS01"].concat(ZL.map(function(z){return z[0]}));
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
+function defM(){var m={};ZL.forEach(function(z){m[z[0]]=Math.round(z[1]*100)});return m}
+function defT(){var a=[],ad=function(u,k,s,n,l,tm){a.push({u:u,k:k,l:l||S[k][0],s:iso(D[s]),n:n,team:tm,pct:0})};
+ ZL.forEach(function(z,i){var u=z[0];ad(u,"alv",Math.round(i*1.2),3,0,"Alvenaria B");ad(u,"ins",Math.round(i*2.2),5,0,"Elétrica");ad(u,"cim",5+Math.round(i*3.2),4,0,"Cimentado");ad(u,"con",28+Math.round(i*2.4),3,0,"Contramarcos");if(i<7)ad(u,"reb",40+Math.round(i*4.5),5,0,"Reboco 1")});
+ ad("SS01","ins",0,5,"Pendências elétricas e taliscamento","Elétrica");ad("SS01","reb",3,14,"Reboco escritório e sala de reuniões","Reboco 1");ad("SS01","reb",17,20,"Reboco restante","Reboco 1");ad("SS01","sec",30,19,0,"Secundárias");ad("SS01","for",47,16,0,"Forro");
+ ad("SS02","alv",0,8,"Alvenaria complementar","Alvenaria A");ad("SS02","ins",0,15,"Pendências elétricas, hidráulicas e laje","Hidráulica");ad("SS02","reb",15,30,0,"Reboco 2");ad("SS02","sec",40,19,0,"Secundárias");ad("SS02","for",57,16,0,"Forro");
+ ad("SS03","ins",0,21,"Elétrica (equipe remanejada)","Elétrica");ad("SS03","alv",8,33,0,"Alvenaria A");ad("SS03","cim",40,14,0,"Cimentado");ad("SS03","ins",52,10,"Hidráulica","Hidráulica");ad("SS03","con",60,6,0,"Contramarcos");ad("SS03","reb",66,12,0,"Reboco 2");
+ return a}
+var T,M,C,F="all",Z=[],N=0;
+function load(){try{var s=localStorage.getItem(KEY);if(s){var o=JSON.parse(s);if(o&&o.T&&o.M){T=o.T;M=o.M;C=o.C||defC();return}}}catch(e){}T=defT();M=defM();C=defC()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({T:T,M:M,C:C}))}catch(e){}document.getElementById("bk").value=JSON.stringify({T:T,M:M,C:C})}
+function span(t){var s=idxOf(t.s),e=Math.min(s+Math.max(1,+t.n||1)-1,D.length-1);return[s,e]}
+// ---------- tabela ----------
+function opt(l,v){return l.map(function(a){return '<option value="'+a[0]+'"'+(a[0]==v?" selected":"")+">"+a[1]+"</option>"}).join("")}
+var UO=U.map(function(u){return[u,u]}),SO=SK.map(function(k){return[k,S[k][0]]});
+function tbl(){var h="<table><thead><tr><th>Frente</th><th>Serviço</th><th>Descrição</th><th>Início</th><th>Dias úteis</th><th>Fim</th><th>Equipe</th><th>% feito</th><th>Etapas</th><th></th></tr></thead><tbody>";
+ T.forEach(function(t,i){if(F!="all"&&!(F=="T"?t.u.indexOf("ZN")==0:t.u==F))return;var p=span(t);
+  h+='<tr data-i="'+i+'" style="background:'+S[t.k][1]+'1c"><td style="border-left:5px solid '+S[t.k][1]+'"><select data-f="u">'+opt(UO,t.u)+'</select></td><td><select data-f="k">'+opt(SO,t.k)+'</select></td><td><input data-f="l" size="26" value="'+esc(t.l)+'"></td><td><input type="date" data-f="s" value="'+t.s+'"></td><td><input type="number" min="1" data-f="n" style="width:64px" value="'+t.n+'"></td><td class="fim">'+fd(p[1])+'</td><td><input data-f="team" size="12" value="'+esc(t.team||"")+'"></td><td><input type="number" min="0" max="100" data-f="pct" style="width:64px" value="'+t.pct+'"></td><td><button class="bt" data-open="1">'+(t.sub&&t.sub.length?t.sub.filter(function(s){return s.d}).length+"/"+t.sub.length+" ":"")+(t.open?"▲":"▼")+'</button></td><td><button class="bt" data-del="1" aria-label="Apagar atividade">×</button></td></tr>'+(t.open?detail(t,i):"")});
+ document.getElementById("tb").innerHTML=h+"</tbody></table>";refreshEd()}
+// ---------- svg ----------
+var W=13,RH=30,HH=40,NS="http://www.w3.org/2000/svg";
+function el(t,a,txt){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
+function header(g,h){var m=-1;for(var i=0;i<N;i++){var x=D[i],X=i*W;
+ if(x.getDay()==1||i==0)g.appendChild(el("line",{x1:X,x2:X,y1:0,y2:h,stroke:"var(--line)"}));
+ if(x.getMonth()!=m){m=x.getMonth();g.appendChild(el("text",{x:X+3,y:12,"font-size":12,"font-weight":700},MN[m+1]+"/27"))}
+ g.appendChild(el("text",{x:X+W/2,y:34,"font-size":8,"text-anchor":"middle",class:"m"},x.getDate()));
+ if(x.getDay()==1||i==0)g.appendChild(el("text",{x:X+3,y:24,"font-size":9,class:"m"},fd(i)))}}
+function markers(g,h){var X=(END+1)*W;g.appendChild(el("line",{x1:X,x2:X,y1:HH-4,y2:h,stroke:"var(--meta)","stroke-dasharray":"4 3","stroke-width":1.5}));
+ g.appendChild(el("text",{x:X-4,y:HH+10,"font-size":10,"text-anchor":"end",style:"fill:var(--meta)"},"fim do plano 30/04"))}
+function mount(id,rows,draw,note){var host=document.getElementById(id),h=HH+rows.length*RH,w=N*W+90,lw=210,L=el("svg",{width:lw,height:h}),R=el("svg",{width:w,height:h});
+ rows.forEach(function(r,i){var y=HH+i*RH;if(i%2==0){L.appendChild(el("rect",{x:0,y:y,width:lw,height:RH,fill:"var(--band)",opacity:.35}));R.appendChild(el("rect",{x:0,y:y,width:w,height:RH,fill:"var(--band)",opacity:.35}))}
+  L.appendChild(el("text",{x:8,y:y+RH/2+4,"font-size":13,"font-weight":r.b?700:400},r.t))});
+ header(R,h);draw(R);markers(R,h);
+ host.innerHTML='<div class="legend">'+SK.map(function(k){return'<span><i style="background:'+S[k][1]+'"></i>'+S[k][0]+"</span>"}).join("")+'</div><div class="chart"><div class="lab"></div><div class="scr"></div></div><p class="note">'+note+"</p>";
+ host.querySelector(".lab").appendChild(L);host.querySelector(".scr").appendChild(R)}
+function tot(){var s=0;for(var k in M)s+=+M[k]||0;return s||1}
+function lob(){var tt=tot(),rows=U.map(function(u){return{t:u.indexOf("ZN")==0?"Térreo · "+u+" ("+(100*(+M[u]||0)/tt).toFixed(1).replace(".",",")+"%)":u+" (pavimento)",b:u.indexOf("SS")==0}});
+ mount("p2",rows,function(g){SK.forEach(function(k,ki){var pts=[],pe=[];
+  Z.filter(function(z){return z.t.k==k}).forEach(function(z){var ri=U.indexOf(z.t.u);if(ri<0)return;var y=HH+ri*RH+4+ki*3.6;
+   g.appendChild(el("rect",{x:z.s*W,y:y,width:(z.e-z.s+1)*W,height:3.2,fill:S[k][1]}));
+   if(ri>=3){pts.push([z.s*W,y+1.6,z.s]);pe.push([(z.e+1)*W,y+1.6,z.s])}});
+  [pts,pe].forEach(function(p){p.sort(function(a,b){return a[2]-b[2]});if(p.length>2)g.appendChild(el("polyline",{points:p.map(function(a){return a[0]+","+a[1]}).join(" "),fill:"none",stroke:S[k][1],"stroke-width":1.2,opacity:.8}))})})},
+ "Cada barra fina é um serviço numa frente; as linhas ligam o mesmo serviço de zona em zona, e a inclinação mostra o ritmo da equipe. Para mudar algo, vá na aba Atividades.")}
+function gantt(){var G=[];
+ ["SS03","SS02","SS01"].forEach(function(u){G.push({h:u});Z.filter(function(z){return z.t.u==u}).sort(function(a,b){return a.s-b.s}).forEach(function(z){G.push({z:z})})});
+ G.push({h:"Térreo ("+ZL.length+" zonas)"});
+ SK.forEach(function(k){var a=Z.filter(function(z){return z.t.u.indexOf("ZN")==0&&z.t.k==k});if(!a.length)return;
+  G.push({z:{t:{k:k,l:S[k][0]+" · "+a.length+" zonas"},s:Math.min.apply(0,a.map(function(z){return z.s})),e:Math.max.apply(0,a.map(function(z){return z.e}))}})});
+ mount("p3",G.map(function(r){return r.h?{t:r.h,b:1}:{t:"   "+r.z.t.l.slice(0,34),b:0}}),function(g){G.forEach(function(r,i){if(!r.z)return;var z=r.z,y=HH+i*RH+7;
+  var b=el("rect",{x:z.s*W,y:y,width:(z.e-z.s+1)*W,height:16,rx:2,fill:S[z.t.k][1]});b.appendChild(el("title",{},z.t.l+(z.t.desc?" — "+z.t.desc:"")+": "+fd(z.s)+" a "+fd(z.e)+" ("+(z.e-z.s+1)+" dias úteis)"));g.appendChild(b);
+  if(z.t.pct>0)g.appendChild(el("rect",{x:z.s*W,y:y+12,width:(z.e-z.s+1)*W*z.t.pct/100,height:4,fill:"#000",opacity:.55}));
+  g.appendChild(el("text",{x:(z.e+1)*W+4,y:y+12,"font-size":10,class:"m"},fd(z.s)+" – "+fd(z.e)))})},
+ "Passe o cursor (ou toque) numa barra para ver as datas. A faixa escura na base da barra mostra o % já executado. As barras do térreo reúnem todas as zonas de cada serviço.")}
+function daily(){var h='<div class="tw"><table><thead><tr><th>Data</th><th>SS03</th><th>SS02</th><th>SS01</th><th>Térreo (zonas ativas)</th></tr></thead><tbody>';
+ for(var i=0;i<N;i++){var x=D[i];if(x.getDay()==1||i==0)h+='<tr class="wk"><td colspan="5">Semana de '+fd(i)+"</td></tr>";
+  var act=function(f){return Z.filter(function(z){return z.s<=i&&z.e>=i&&f(z.t)})};
+  var row=function(u){var a=act(function(t){return t.u==u});return a.length?a.map(function(z){return esc(z.t.l)+(z.t.team?" ("+esc(z.t.team)+")":"")}).join("; "):"–"};
+  var tr=SK.map(function(k){var a=act(function(t){return t.u.indexOf("ZN")==0&&t.k==k});return a.length?S[k][0]+": "+a.map(function(z){return z.t.u}).join(", "):""}).filter(Boolean).join("; ")||"–";
+  h+="<tr><td>"+WD[x.getDay()]+" "+fd(i)+"</td><td>"+row("SS03")+"</td><td>"+row("SS02")+"</td><td>"+row("SS01")+"</td><td>"+tr+"</td></tr>"}
+ document.getElementById("p4").innerHTML=h+"</tbody></table></div>"}
+function reboco(){var tt=tot(),pl=0,ex=0,rows=[];
+ ZL.forEach(function(zl){var u=zl[0],m=+M[u]||0,a=Z.filter(function(z){return z.t.u==u&&z.t.k=="reb"}),e=a.length?Math.max.apply(0,a.map(function(z){return z.e})):-1,p=a.length?Math.max.apply(0,a.map(function(z){return +z.t.pct||0})):0;
+  var ok=e>=0&&e<=END;if(ok)pl+=m;ex+=m*p/100;rows.push({u:u,m:m,e:e,p:p,ok:ok})});
+ var cum=0,hit=null;rows.filter(function(r){return r.e>=0}).sort(function(a,b){return a.e-b.e}).forEach(function(r){cum+=r.m;if(hit===null&&cum/tt>=.4)hit=r.e});
+ var pp=100*pl/tt,pe=100*ex/tt;
+ var h='<p class="big">Previsto até 30/04: '+pp.toFixed(1).replace(".",",")+'% do reboco do térreo · Executado: '+pe.toFixed(1).replace(".",",")+'%</p><div class="pb"><b style="width:'+Math.min(pp,100)+'%;background:#e8743b44"></b><b style="width:'+Math.min(pe,100)+'%;background:#e8743b;height:8px;top:4px"></b><u style="left:40%"></u></div>'+
+ '<p>'+(hit!==null?'Meta de 40% atingida no plano em <b>'+fd(hit)+"</b>"+(hit<=END?"":" (depois de 30/04)"):'<b style="color:var(--meta)">Pelo plano atual a meta de 40% não é atingida.</b> Coloque mais zonas de reboco na aba Atividades.')+"</p>";
+ h+='<div class="tw"><table><thead><tr><th>Zona</th><th>m² de reboco</th><th>% do térreo</th><th>Reboco termina</th><th>% executado</th><th>Dentro do plano</th></tr></thead><tbody>';
+ rows.forEach(function(r){h+="<tr><td>"+r.u+'</td><td><input type="number" min="0" data-z="'+r.u+'" style="width:90px" value="'+r.m+'"></td><td>'+(100*r.m/tt).toFixed(1).replace(".",",")+"%</td><td>"+(r.e>=0?fd(r.e):"sem reboco")+"</td><td>"+r.p+"%</td><td>"+(r.ok?"sim":"não")+"</td></tr>"});
+ document.getElementById("p1").innerHTML=h+'</tbody></table></div><p class="note">Os valores iniciais de m² são só uma estimativa minha, proporcional à área de piso medida na planta. Troque pelos m² reais de reboco de cada zona e o percentual se recalcula. A meta aparece como a marca vermelha em 40%. O % executado vem da coluna % feito das atividades de reboco.</p>'}
+function draw(){Z=T.map(function(t){var p=span(t);return{t:t,s:p[0],e:p[1]}});N=Math.max(END+1,Math.max.apply(0,Z.map(function(z){return z.e+1})));lob();gantt();daily();reboco();refreshEd()}
+// ---------- configurações ----------
+function id(x){return document.getElementById(x)}
+var HP0=id("hp").innerHTML;
+var TPL={alv:["Marcação","Alvenaria interna","Alvenaria de vedação externa","Vergas e contravergas","Encunhamento","Conferência"],ins:["Rasgos e furações","Eletrodutos e tubulações embutidas","Fixação de caixas e registros","Teste e conferência"],cim:["Preparação da base","Conferência das instalações embutidas","Taliscamento","Lançamento e sarrafeamento","Desempeno e acabamento","Cura"],con:["Conferência dos vãos","Posicionamento e prumo","Fixação","Conferência"],reb:["Taliscamento","Chapisco","Mestras","Aplicação do reboco","Sarrafeamento e desempeno","Acabamento e conferência"],sec:["Marcação","Passagem de tubulações e eletrodutos","Fixação de pontos","Conferência"],for:["Marcação e nivelamento","Fixação dos perfis","Instalação das placas","Tratamento de juntas","Acabamento e conferência"]};
+function defC(){var sv={};SK.forEach(function(k){sv[k]=[S0[k][0],S0[k][1]]});return{e:"PLANEJAMENTO DE OBRA",t:"ZAHRA",p:"",f1:"VECTRA · ZAHRA · PLANEJAMENTO DE OBRA",f2:"05/01 A 30/04/2027",br:"#ddd3c6",sv:sv,tabs:["Atividades","Reboco 40%","Linha de Balanço","Gantt","Cronograma diário","Descrição das atividades","Configurações"],tpl:JSON.parse(JSON.stringify(TPL)),tx:{},ds:defDS()}}
+function applyC(){var d0=defC();if(!C.tpl)C.tpl=d0.tpl;if(!C.tabs||C.tabs.length!=7)C.tabs=d0.tabs;if(!C.ds)C.ds=defDS(C.tpl);if(!C.tx)C.tx={};var r=document.documentElement.style;r.setProperty("--brand",C.br);r.setProperty("--meta",C.br);
+ SK.forEach(function(k){if(C.sv&&C.sv[k]){S[k][0]=C.sv[k][0];S[k][1]=C.sv[k][1]}});SO=SK.map(function(k){return[k,S[k][0]]});
+ id("eh").textContent=C.e;id("h1").textContent=C.t;id("f1").textContent=C.f1;id("f2").textContent=C.f2;
+ if(C.p)id("hp").textContent=C.p;else id("hp").innerHTML=HP0;document.title=C.t+" – Planejamento editável";var nv=id("tabs");C.tabs.forEach(function(t,i){if(nv.children[i]&&t)nv.children[i].textContent=t})}
+function cfg(){var h="<h3>Textos da página</h3>"+[["e","Linha acima do título"],["t","Título"],["f1","Rodapé (esquerda)"],["f2","Rodapé (direita)"]].map(function(a){return'<label>'+a[1]+'<input data-c="'+a[0]+'" value="'+esc(C[a[0]])+'"></label>'}).join("")+
+ '<label>Texto abaixo do título (deixe vazio para usar o texto padrão)<textarea data-c="p" rows="3">'+esc(C.p)+'</textarea></label><h3>Cor de destaque</h3><label>Botões, aba aberta, linhas e sombra do título<input type="color" data-c="br" value="'+C.br+'"></label><h3>Serviços (nome e cor)</h3>'+
+ SK.map(function(k){return'<div class="sv"><input type="color" data-s="'+k+'" data-i="1" value="'+C.sv[k][1]+'"><input data-s="'+k+'" data-i="0" value="'+esc(C.sv[k][0])+'"></div>'}).join("")+
+ '<h3>Nome das abas</h3>'+C.tabs.map(function(t,i){return'<div class="sv"><input data-tb="'+i+'" value="'+esc(t)+'"></div>'}).join("")+''+'<p class="note">As mudanças aparecem na hora e ficam salvas neste navegador.</p><p><button class="bt" id="crs">Voltar às configurações originais</button></p>';id("p6").innerHTML=h;refreshEd()}
+id("p6").addEventListener("change",function(ev){var e=ev.target,c=e.getAttribute("data-c"),s=e.getAttribute("data-s");if(c)C[c]=e.value;else if(s)C.sv[s][+e.getAttribute("data-i")]=e.value;else if(e.getAttribute("data-tb")!==null)C.tabs[+e.getAttribute("data-tb")]=e.value;else if(e.getAttribute("data-t"))C.tpl[e.getAttribute("data-t")]=e.value.split("\n").map(function(x){return x.trim()}).filter(Boolean);else return;save();applyC();tbl();draw()});
+id("p6").addEventListener("click",function(ev){var b=ev.target;if(b.id!="crs")return;if(b.getAttribute("data-c2")){C=defC();applyC();save();tbl();draw();cfg();dsc()}else{b.textContent="Clique de novo para apagar suas configurações";b.setAttribute("data-c2","1")}});
+var EDM=false,EDMAP={eh:"e",h1:"t",f1:"f1",f2:"f2",hp:"p"};
+function tplOf(k){var x=dsOf(k);return(x?x.st:C.tpl[k]||[]).map(function(n){return{n:n,d:false}})}
+function dsOf(k){for(var i=0;i<C.ds.length;i++)if(C.ds[i].k==k)return C.ds[i];return null}
+var DD={alv:"Execução das paredes de vedação conforme a marcação e o projeto, conferindo prumo, nível e esquadro.",ins:"Instalações elétricas e hidráulicas embutidas em paredes e pisos, conferidas antes do fechamento.",cim:"Piso cimentado por zona, depois da conferência das instalações embutidas.",con:"Colocação e conferência dos contramarcos dos vãos de esquadrias.",reb:"Revestimento das paredes internas, com taliscamento, mestras e desempeno.",sec:"Instalações feitas depois do reboco: pontos finais e acabamentos das tubulações.",for:"Forro de gesso: marcação, perfis, placas e tratamento de juntas."};
+function defDS(tp){return SK.map(function(k){return{k:k,n:S0[k][0],d:DD[k],st:((tp&&tp[k])||TPL[k]).slice()}})}
+function dsc(){var h='<div class="bar"><button class="bt" id="dadd">+ Nova atividade</button></div><p class="note">Descreva o trabalho de cada atividade e as etapas dela (por exemplo, na alvenaria: marcação, alvenaria interna, encunhamento). Na tabela de Atividades, o botão ▼ de uma linha usa esta descrição e estas etapas como ponto de partida.</p>';
+ C.ds.forEach(function(x,i){var col=x.k&&S[x.k]?S[x.k][1]:"var(--line)";
+  h+='<div class="dc" data-d="'+i+'" style="border-left:5px solid '+col+'"><div class="sv"><input data-ds="n" value="'+esc(x.n)+'" style="font-weight:700"><button class="bt" data-dsx="del">Apagar</button></div><textarea data-ds="d" rows="2" placeholder="Descrição do trabalho">'+esc(x.d)+'</textarea>';
+  x.st.forEach(function(s,j){h+='<div class="sv" data-j="'+j+'"><input data-ds="s" value="'+esc(s)+'"><button class="bt" data-dsx="sdel" aria-label="Apagar etapa">×</button></div>'});
+  h+='<button class="bt" data-dsx="sadd">+ Etapa</button></div>'});
+ id("p5").innerHTML=h;refreshEd()}
+id("p5").addEventListener("change",function(ev){var e=ev.target,f=e.getAttribute("data-ds"),c=e.closest(".dc");if(!f||!c)return;var x=C.ds[+c.getAttribute("data-d")];if(f=="n")x.n=e.value;else if(f=="d")x.d=e.value;else x.st[+e.closest("[data-j]").getAttribute("data-j")]=e.value;save()});
+id("p5").addEventListener("click",function(ev){var b=ev.target,a=b.getAttribute("data-dsx");if(b.id=="dadd"){C.ds.push({k:"",n:"Nova atividade",d:"",st:[]});save();dsc();var cs=id("p5").querySelectorAll(".dc");cs[cs.length-1].scrollIntoView({block:"center"});return}if(!a)return;var c=b.closest(".dc"),i=+c.getAttribute("data-d");if(a=="del")C.ds.splice(i,1);else if(a=="sadd")C.ds[i].st.push("Nova etapa");else C.ds[i].st.splice(+b.closest("[data-j]").getAttribute("data-j"),1);save();dsc()});
+function syncPct(t){if(t.sub&&t.sub.length)t.pct=Math.round(100*t.sub.filter(function(s){return s.d}).length/t.sub.length)}
+function detail(t,i){var h='<tr class="dt" data-i="'+i+'"><td colspan="10" style="background:var(--band)"><label style="display:block;color:var(--mute);font-size:13px">Descrição do trabalho<textarea data-f="desc" rows="2" style="display:block;width:100%;margin-top:4px">'+esc(t.desc||"")+'</textarea></label><div style="margin:10px 0 4px;color:var(--mute);font-size:13px">Etapas: marque o que já foi feito e o % feito se atualiza sozinho</div>';
+ (t.sub||[]).forEach(function(s,j){h+='<div class="st" data-j="'+j+'" style="display:flex;gap:8px;margin:4px 0;align-items:center"><input type="checkbox" data-st="chk"'+(s.d?" checked":"")+'><input data-st="n" style="flex:1" value="'+esc(s.n)+'"><button class="bt" data-st="del" aria-label="Apagar etapa">×</button></div>'});
+ return h+'<button class="bt" data-st="add">+ Etapa</button> <button class="bt" data-st="tpl">Usar as etapas padrão de '+esc(S[t.k][0])+'</button></td></tr>'}
+id("tb").addEventListener("change",function(ev){var e=ev.target,st=e.getAttribute("data-st"),tr=e.closest("tr");if(!st||!tr)return;var t=T[+tr.getAttribute("data-i")],s=t.sub[+e.closest(".st").getAttribute("data-j")];if(st=="n")s.n=e.value;if(st=="chk"){s.d=e.checked;syncPct(t)}save();draw();if(st=="chk")tbl()});
+id("tb").addEventListener("click",function(ev){var b=ev.target,tr=b.closest("tr");if(!tr)return;var a=b.getAttribute("data-st"),o=b.getAttribute("data-open");if(!o&&a!="add"&&a!="del"&&a!="tpl")return;var t=T[+tr.getAttribute("data-i")];
+ if(o){t.open=!t.open;if(t.open&&!t.sub){t.sub=tplOf(t.k);var dx=dsOf(t.k);if(!t.desc&&dx)t.desc=dx.d}}else if(a=="add"){t.sub=t.sub||[];t.sub.push({n:"Nova etapa",d:false})}else if(a=="del"){t.sub.splice(+b.closest(".st").getAttribute("data-j"),1)}else{t.sub=tplOf(t.k)}
+ syncPct(t);save();tbl();draw()});
+function refreshEd(){["p0","p1","p2","p3","p4","p5","p6"].forEach(function(sid){var n={};id(sid).querySelectorAll("p.note,th,h3").forEach(function(e){var key=sid+e.tagName+(n[e.tagName]=(n[e.tagName]||0)+1);e.setAttribute("data-k",key);if(!e.getAttribute("data-ok")){e.setAttribute("data-ok","1");if(C.tx&&C.tx[key])e.textContent=C.tx[key]}e.contentEditable=EDM})});["eh","h1","hp","f1","f2"].forEach(function(x){id(x).contentEditable=EDM})}
+document.addEventListener("focusout",function(ev){var e=ev.target;if(!EDM||!e.getAttribute)return;var k=e.getAttribute("data-k"),m=EDMAP[e.id];if(k){C.tx[k]=e.innerText.trim();save()}else if(m){C[m]=e.innerText.trim();save();applyC();cfg()}});
+// ---------- eventos ----------
+var tb=document.getElementById("tb");
+tb.addEventListener("change",function(ev){var tr=ev.target.closest("tr"),f=ev.target.getAttribute("data-f");if(!tr||!f)return;var t=T[+tr.getAttribute("data-i")],v=ev.target.value;
+ if(f=="s"&&!v)return;if(f=="n")v=Math.max(1,+v||1);if(f=="pct")v=Math.min(100,Math.max(0,+v||0));t[f]=v;if(f=="k"){tr.style.background=S[v][1]+"1c";tr.firstChild.style.borderLeftColor=S[v][1]}save();draw();var fm=tr.querySelector(".fim");if(fm)fm.textContent=fd(span(t)[1])});
+tb.addEventListener("click",function(ev){if(!ev.target.getAttribute("data-del"))return;T.splice(+ev.target.closest("tr").getAttribute("data-i"),1);save();tbl();draw()});
+document.getElementById("p1").addEventListener("change",function(ev){var z=ev.target.getAttribute("data-z");if(!z)return;M[z]=Math.max(0,+ev.target.value||0);save();draw()});
+document.getElementById("flt").onchange=function(e){F=e.target.value;tbl()};
+document.getElementById("add").onclick=function(){T.push({u:F=="all"||F=="T"?"SS01":F,k:"reb",l:"Nova atividade",s:iso(D[0]),n:5,team:"",pct:0});save();tbl();draw();var r=tb.querySelectorAll("tr");r[r.length-1].scrollIntoView({block:"center"})};
+document.getElementById("rst").onclick=function(){if(document.getElementById("rst").getAttribute("data-c")){T=defT();M=defM();save();tbl();draw();this.textContent="Voltar ao plano original";this.removeAttribute("data-c")}else{this.textContent="Clique de novo para apagar suas mudanças";this.setAttribute("data-c","1")}};
+document.getElementById("ld").onclick=function(){try{var o=JSON.parse(document.getElementById("bk").value);if(o.T&&o.M){T=o.T;M=o.M;C=o.C||defC();applyC();save();tbl();draw();cfg();dsc()}}catch(e){alert}};
+var names=["Atividades","Reboco 40%","Linha de Balanço","Gantt","Cronograma diário","Descrição das atividades","Configurações"],nav=document.getElementById("tabs");
+function show(n){names.forEach(function(_,i){document.getElementById("p"+i).hidden=i!=n;nav.children[i].setAttribute("aria-selected",i==n)})}
+names.forEach(function(t,i){var b=document.createElement("button");b.textContent=t;b.setAttribute("role","tab");b.onclick=function(){show(i)};nav.appendChild(b)});
+var eb=document.createElement("button");eb.className="bt";eb.id="edm";eb.style.marginLeft="auto";eb.textContent="Editar textos da página: desligado";nav.appendChild(eb);eb.onclick=function(){EDM=!EDM;document.body.classList.toggle("ed",EDM);eb.textContent="Editar textos da página: "+(EDM?"ligado":"desligado");refreshEd()};
+load();applyC();save();tbl();draw();cfg();dsc();show(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "zahra-planejador",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node --env-file=.env.local scripts/dev.js",
+    "test": "node --test"
+  }
+}

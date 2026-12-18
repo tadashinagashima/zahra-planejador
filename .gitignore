@@ -1,0 +1,6 @@
+.env*
+!.env.example
+codigos-de-acesso.txt
+node_modules/
+.vercel/
+.claude/
